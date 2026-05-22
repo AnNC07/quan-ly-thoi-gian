@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Khóa Học: Kỹ Năng Quản Lý Thời Gian</title>
+    <style>
+        /* Tùy chỉnh màu sắc và font chữ */
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&family=Nunito:wght@400;700&display=swap');
+
+        :root {
+            --primary-color: #5b21b6; /* Tím đậm */
+            --secondary-color: #8b5cf6; /* Tím sáng */
+            --accent-color: #f59e0b; /* Cam vàng tạo điểm nhấn */
+            --bg-color: #0f172a; /* Nền tối sang trọng */
+            --text-light: #f8fafc;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-light);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 2rem;
+            background: linear-gradient(135deg, #1e1b4b 0%, var(--primary-color) 100%);
+            overflow: hidden;
+        }
+
+        /* Logo xử lý nền tím bằng mix-blend-mode để tiệp màu nền */
+        .group-logo {
+            width: 300px;
+            height: auto;
+            margin-bottom: 2rem;
+            mix-blend-mode: color-dodge; /* Giúp làm chìm phông nền và làm nổi bật logo */
+            animation: float 4s ease-in-out infinite;
+            filter: drop-shadow(0 0 20px rgba(139, 92, 246, 0.5));
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 5vw, 4.5rem);
+            font-weight: 800;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            background: linear-gradient(to right, #fff, #c4b5fd);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeUp 1s ease forwards 0.5s;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin-bottom: 2.5rem;
+            color: #cbd5e1;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeUp 1s ease forwards 0.7s;
+        }
+
+        .btn-register {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #fff;
+            background: var(--accent-color);
+            text-decoration: none;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 25px rgba(245, 158, 11, 0.4);
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeUp 1s ease forwards 0.9s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-register:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 35px rgba(245, 158, 11, 0.6);
+        }
+
+        /* --- SECTION CHUNG --- */
+        section {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: var(--secondary-color);
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: var(--accent-color);
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        /* --- THỜI GIAN & HÌNH THỨC --- */
+        .info-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 2.5rem 2rem;
+            border-radius: 20px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            opacity: 0; /* Cho hiệu ứng JS Scroll */
+            transform: translateY(50px);
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(139, 92, 246, 0.2);
+            border-color: var(--secondary-color);
+        }
+
+        .card-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #fff;
+        }
+
+        .card p {
+            color: #94a3b8;
+            line-height: 1.6;
+        }
+
+        /* --- KIẾN THỨC & LỢI ÍCH --- */
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .list-group {
+            list-style: none;
+        }
+
+        .list-group li {
+            position: relative;
+            padding-left: 2.5rem;
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+            color: #cbd5e1;
+            line-height: 1.6;
+            transition: color 0.3s ease;
+        }
+
+        .list-group li:hover {
+            color: #fff;
+        }
+
+        .list-group li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            top: 0;
+            color: var(--accent-color);
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        /* --- FOOTER CTA --- */
+        .footer-cta {
+            text-align: center;
+            padding: 6rem 2rem;
+            background: linear-gradient(to top, #1e1b4b, var(--bg-color));
+        }
+
+        /* --- ANIMATIONS --- */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+
+        @keyframes fadeUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- RESPONSIVE MOBILE --- */
+        @media (max-width: 768px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            .section-title {
+                font-size: 2rem;
+            }
+            .hero p {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="hero">
+        <img src="Gemini_Generated_Image_a8alcca8alcca8al (1).png" alt="Logo Nhóm" class="group-logo">
+        
+        <h1>Wing your time</h1>
+        <p>Lộ trình thực chiến từ nhận thức đến duy trì thói quen dành riêng cho sinh viên mới. Xóa bỏ trì hoãn, làm chủ cuộc sống. </p>
+        <a href="https://forms.gle/MiZukcnndVLFswXi6" target="_blank" class="btn-register">Đăng Ký Tham Gia Ngay</a>
+    </header>
+
+    <section>
+        <h2 class="section-title reveal">Thông Tin Khóa Học</h2>
+        <div class="info-cards">
+            <div class="card reveal">
+                <div class="card-icon">⏱️</div>
+                <h3>Thời Gian Học</h3>
+                <p>Tổng cộng 4 tiết học<br>(45 phút/tiết - Tương đương 3 giờ thực hành & lý thuyết)</p>
+            </div>
+            <div class="card reveal">
+                <div class="card-icon">🎯</div>
+                <h3>Đối Tượng</h3>
+                <p>Sinh viên năm nhất / Sinh viên mới vào trường mong muốn cân bằng học tập và cuộc sống.</p>
+            </div>
+            <div class="card reveal">
+                <div class="card-icon">💻</div>
+                <h3>Hình Thức</h3>
+                <p>Kết hợp linh hoạt Online / Blended Learning với thảo luận và thực hành nhóm.</p>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="content-grid">
+            <div class="reveal">
+                <h2 class="section-title" style="text-align: left;">Kiến Thức Được Học</h2>
+                <ul class="list-group">
+                    <li><strong>Kiểm toán thời gian:</strong> Tự nhận thức cách bản thân đang sử dụng quỹ thời gian 24 giờ.</li>
+                    <li><strong>Thiết lập mục tiêu:</strong> Ứng dụng quy tắc SMART Goals và phân loại ưu tiên bằng Ma trận Eisenhower.</li>
+                    <li><strong>Kỹ thuật thực chiến:</strong> Làm quen với Phương pháp Pomodoro và Time Blocking (chặn thời gian).</li>
+                    <li><strong>Lập kế hoạch:</strong> Xây dựng bản kế hoạch Tuần (Weekly Planner) và Tháng (Monthly Plan) hiệu quả.</li>
+                    <li><strong>Vượt qua trì hoãn:</strong> Nắm bắt tâm lý học đằng sau sự xao nhãng và cách quản lý chúng.</li>
+                </ul>
+            </div>
+            
+            <div class="reveal">
+                <h2 class="section-title" style="text-align: left;">Lợi Ích Nhận Được</h2>
+                <ul class="list-group">
+                    <li>Sở hữu Action Plan cá nhân hóa, dễ dàng áp dụng ngay lập tức.</li>
+                    <li>Thành thạo các công cụ số hỗ trợ (Google Calendar, Notion, Todoist, Forest, Toggl Track).</li>
+                    <li>Tìm được "Accountability Partner" (Người đồng hành) để giám sát và tạo động lực chéo.</li>
+                    <li>Biết cách biến việc thiết lập thói quen thành trò chơi (Gamification) để không bị nhàm chán.</li>
+                    <li>Thiết lập thành công 3 thói quen tích cực trong 30 ngày sau khi kết thúc dự án.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer-cta reveal">
+        <h2 class="section-title" style="color: #fff;">Bạn đã sẵn sàng làm chủ thời gian?</h2>
+        <p style="color: #94a3b8; margin-bottom: 2rem; font-size: 1.1rem;">Đừng để sự trì hoãn đánh cắp cơ hội của bạn ở môi trường Đại học.</p>
+        <a href="https://forms.gle/MiZukcnndVLFswXi6" target="_blank" class="btn-register" style="padding: 1.2rem 3rem; font-size: 1.3rem;">Điền Form Đăng Ký</a>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Hiệu ứng xuất hiện khi cuộn tới phần tử
+            const reveals = document.querySelectorAll('.reveal');
+
+            const revealOnScroll = () => {
+                const windowHeight = window.innerHeight;
+                const elementVisible = 100;
+
+                reveals.forEach((reveal) => {
+                    const elementTop = reveal.getBoundingClientRect().top;
+                    if (elementTop < windowHeight - elementVisible) {
+                        reveal.classList.add('active');
+                    }
+                });
+            };
+
+            window.addEventListener('scroll', revealOnScroll);
+            revealOnScroll(); // Kích hoạt ngay lúc load trang
+            
+            // Xử lý logic thay tên file ảnh logo (nếu user nhập sai tên ảnh gốc ở HTML)
+            // Hiện tại thẻ img đã được đặt sẵn tên "image_325e8b.jpg" (ảnh cuối của bạn)
+        });
+    </script>
+</body>
+</html>
