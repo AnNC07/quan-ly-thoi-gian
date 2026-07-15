@@ -98,6 +98,8 @@
             animation: fadeUp 1s ease forwards 0.9s;
             position: relative;
             overflow: hidden;
+            border: none;
+            cursor: pointer;
         }
 
         .btn-register:hover {
@@ -169,6 +171,159 @@
         .card p {
             color: #94a3b8;
             line-height: 1.6;
+        }
+
+        /* --- PHẦN PHƯƠNG PHÁP QUẢN LÝ THỜI GIAN --- */
+        .methods-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .method-card {
+            background: linear-gradient(145deg, rgba(30, 27, 75, 0.4), rgba(91, 33, 182, 0.2));
+            border: 1px solid rgba(139, 92, 246, 0.2);
+            border-radius: 16px;
+            padding: 2rem;
+            text-align: left;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .method-card:hover {
+            border-color: var(--accent-color);
+            box-shadow: 0 10px 30px rgba(245, 158, 11, 0.15);
+            transform: translateY(-5px);
+        }
+
+        .method-badge {
+            background: rgba(245, 158, 11, 0.1);
+            color: var(--accent-color);
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 1rem;
+            width: fit-content;
+        }
+
+        .method-card h3 {
+            font-size: 1.3rem;
+            color: #fff;
+            margin-bottom: 0.75rem;
+        }
+
+        .method-card p {
+            color: #cbd5e1;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin-bottom: 1.5rem;
+        }
+
+        .btn-view-detail {
+            background: none;
+            border: 1px solid var(--secondary-color);
+            color: var(--text-light);
+            padding: 0.6rem 1.2rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-align: center;
+            width: 100%;
+        }
+
+        .btn-view-detail:hover {
+            background: var(--secondary-color);
+            box-shadow: 0 5px 15px rgba(139, 92, 246, 0.4);
+        }
+
+        /* --- MODAL BOX (CỬA SỔ CHI TIẾT) --- */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(8px);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal-overlay.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-box {
+            background: #1e293b;
+            border: 2px solid var(--secondary-color);
+            border-radius: 24px;
+            padding: 2.5rem;
+            width: 90%;
+            max-width: 600px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            position: relative;
+            transform: scale(0.8);
+            transition: transform 0.3s ease;
+        }
+
+        .modal-overlay.open .modal-box {
+            transform: scale(1);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1.25rem;
+            right: 1.25rem;
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: #94a3b8;
+            width: 36px;
+            height: 36px;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+        }
+
+        .modal-close:hover {
+            background: #ef4444;
+            color: #fff;
+        }
+
+        .modal-title {
+            color: var(--accent-color);
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .modal-body {
+            color: #cbd5e1;
+            line-height: 1.7;
+            font-size: 1.05rem;
+        }
+
+        .modal-body ol, .modal-body ul {
+            margin-left: 1.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .modal-body li {
+            margin-bottom: 0.5rem;
         }
 
         /* --- KIẾN THỨC & LỢI ÍCH --- */
@@ -245,19 +400,24 @@
             .hero p {
                 font-size: 1rem;
             }
+            .modal-box {
+                padding: 1.5rem;
+            }
         }
     </style>
 </head>
 <body>
 
+    <!-- HERO SECTION -->
     <header class="hero">
         <img src="Gemini_Generated_Image_a8alcca8alcca8al (1).png" alt="Logo Nhóm" class="group-logo">
         
-        <h1>Kỹ Năng Quản Lý Thời Gian</h1>
+        <h1>Wing your time</h1>
         <p>Lộ trình thực chiến từ nhận thức đến duy trì thói quen dành riêng cho sinh viên mới. Xóa bỏ trì hoãn, làm chủ cuộc sống. </p>
-        <a href="https://forms.gle/MiZukcnndVLFswXi6" target="_blank" class="btn-register">Đăng Ký Tham Gia Ngay</a>
+        <a href="https://forms.gle/pTWK6HVxXT5R8Hu56" target="_blank" class="btn-register">Đăng Ký Tham Gia Ngay</a>
     </header>
 
+    <!-- THÔNG TIN CHUNG -->
     <section>
         <h2 class="section-title reveal">Thông Tin Khóa Học</h2>
         <div class="info-cards">
@@ -279,6 +439,55 @@
         </div>
     </section>
 
+    <!-- SECTION PHƯƠNG PHÁP QUẢN LÝ THỜI GIAN (MỚI CẬP NHẬT) -->
+    <section id="phuong-phap">
+        <h2 class="section-title reveal">Các Phương Pháp Kinh Điển</h2>
+        <div class="methods-grid">
+            
+            <!-- Method 1 -->
+            <div class="method-card reveal" data-method="pomodoro">
+                <div>
+                    <span class="method-badge">Tập trung tối đa</span>
+                    <h3>Phương pháp Pomodoro</h3>
+                    <p>Chia nhỏ thời gian làm việc thành các khoảng ngắn giúp não bộ không bị kiệt sức và xao nhãng.</p>
+                </div>
+                <button class="btn-view-detail">Xem chi tiết</button>
+            </div>
+
+            <!-- Method 2 -->
+            <div class="method-card reveal" data-method="frog">
+                <div>
+                    <span class="method-badge">Trị trì hoãn</span>
+                    <h3>Eat the Frog (Ăn Ếch)</h3>
+                    <p>Giải quyết công việc khó khăn, quan trọng nhất ngay vào đầu ngày để tạo đà hưng phấn.</p>
+                </div>
+                <button class="btn-view-detail">Xem chi tiết</button>
+            </div>
+
+            <!-- Method 3 -->
+            <div class="method-card reveal" data-method="eisenhower">
+                <div>
+                    <span class="method-badge">Sắp xếp ưu tiên</span>
+                    <h3>Ma trận Eisenhower</h3>
+                    <p>Phân loại các đầu việc dựa trên tính chất "Quan trọng" và "Khẩn cấp" để tối ưu hóa lựa chọn.</p>
+                </div>
+                <button class="btn-view-detail">Xem chi tiết</button>
+            </div>
+
+            <!-- Method 4 -->
+            <div class="method-card reveal" data-method="blocking">
+                <div>
+                    <span class="method-badge">Kế hoạch chặt chẽ</span>
+                    <h3>Time Blocking</h3>
+                    <p>Chặn trước các khối thời gian cố định trong ngày cho những nhiệm vụ cụ thể, tránh làm nhiều việc cùng lúc.</p>
+                </div>
+                <button class="btn-view-detail">Xem chi tiết</button>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- KIẾN THỨC VÀ LỢI ÍCH -->
     <section>
         <div class="content-grid">
             <div class="reveal">
@@ -305,21 +514,74 @@
         </div>
     </section>
 
+    <!-- FOOTER CTA -->
     <footer class="footer-cta reveal">
         <h2 class="section-title" style="color: #fff;">Bạn đã sẵn sàng làm chủ thời gian?</h2>
         <p style="color: #94a3b8; margin-bottom: 2rem; font-size: 1.1rem;">Đừng để sự trì hoãn đánh cắp cơ hội của bạn ở môi trường Đại học.</p>
-        <a href="https://forms.gle/MiZukcnndVLFswXi6" target="_blank" class="btn-register" style="padding: 1.2rem 3rem; font-size: 1.3rem;">Điền Form Đăng Ký</a>
+        <a href="https://forms.gle/pTWK6HVxXT5R8Hu56" target="_blank" class="btn-register" style="padding: 1.2rem 3rem; font-size: 1.3rem;">Điền Form Đăng Ký</a>
     </footer>
 
-    <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            // Hiệu ứng xuất hiện khi cuộn tới phần tử
-            const reveals = document.querySelectorAll('.reveal');
+    <!-- MODAL BOX DÙNG ĐỂ CHỨA NỘI DUNG CHI TIẾT (AN ĐỂ XEM) -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal-box">
+            <button class="modal-close" id="modalClose">&times;</button>
+            <h3 class="modal-title" id="modalTitle">Tên phương pháp</h3>
+            <div class="modal-body" id="modalBody">
+                Cách hoạt động chi tiết...
+            </div>
+        </div>
+    </div>
 
+    <!-- SCRIPT XỬ LÝ SỰ KIỆN -->
+    <script>
+        // Kho dữ liệu nội dung chi tiết của các phương pháp[cite: 2]
+        const methodDetails = {
+            pomodoro: {
+                title: "Phương pháp Quản lý Thời gian Pomodoro",
+                body: `<p><strong>Cách hoạt động:</strong> "Pomodoro" trong tiếng Ý nghĩa là quả cà chua. Phương pháp này dựa trên chu kỳ làm việc và nghỉ ngơi ngắn xen kẽ.</p>
+                       <ol>
+                            <li><strong>Bước 1:</strong> Chọn một nhiệm vụ cần hoàn thành.</li>
+                            <li><strong>Bước 2:</strong> Đặt đồng hồ hẹn giờ đúng <strong>25 phút</strong> (1 chu kỳ Pomodoro).</li>
+                            <li><strong>Bước 3:</strong> Tập trung 100% làm việc, không check điện thoại hay Facebook.</li>
+                            <li><strong>Bước 4:</strong> Khi hết giờ, <strong>nghỉ ngắn 5 phút</strong> (vươn vai, uống nước).</li>
+                            <li><strong>Bước 5:</strong> Sau 4 chu kỳ Pomodoro, hãy <strong>nghỉ dài từ 15 - 30 phút</strong> để não tái tạo năng lượng.</li>
+                       </ol>`
+            },
+            frog: {
+                title: "Phương pháp Eat the Frog (Ăn Ếch)",
+                body: `<p>Triết lý đến từ câu nói nổi tiếng của Mark Twain: <em>"Nếu việc của bạn là phải ăn một con ếch sống, tốt nhất hãy ăn nó vào ngay buổi sáng."</em> Con ếch đại diện cho nhiệm vụ lớn nhất, quan trọng nhất và dễ khiến bạn trì hoãn nhất.</p>
+                       <ul>
+                            <li><strong>Tại sao hiệu quả?</strong> Buổi sáng là lúc năng lượng và sự tập trung của bạn cao nhất.</li>
+                            <li><strong>Cách áp dụng:</strong> Liệt kê danh sách việc cần làm. Chọn ra duy nhất 1 "con ếch" lớn nhất. Giải quyết nó trước khi làm bất kỳ việc vặt nào khác như check email, lướt tin tức.</li>
+                            <li>Khi đã ăn xong "con ếch", cả ngày còn lại của bạn sẽ vô cùng nhẹ nhàng và thoải mái.</li>
+                       </ul>`
+            },
+            eisenhower: {
+                title: "Ma trận Ưu tiên Eisenhower",
+                body: `<p>Được đặt theo tên của Tổng thống Mỹ Dwight D. Eisenhower, công cụ này chia công việc thành 4 nhóm (cơ sở để sắp xếp mức độ ưu tiên):</p>
+                       <ol>
+                            <li><strong>Q1: Quan trọng & Khẩn cấp:</strong> Cần làm ngay lập tức (Ví dụ: Nộp bài tập lớn hạn chót hôm nay, lịch thi).</li>
+                            <li><strong>Q2: Quan trọng nhưng KHÔNG khẩn cấp:</strong> Cần lên lịch làm dài hạn (Ví dụ: Học tiếng Anh, tập thể dục, kết nối bạn bè). <em>Đây là nhóm giúp bạn phát triển nhất!</em></li>
+                            <li><strong>Q3: KHÔNG quan trọng nhưng Khẩn cấp:</strong> Hãy ủy quyền hoặc làm nhanh (Ví dụ: Cuộc gọi bất chợt, tin nhắn nhóm).</li>
+                            <li><strong>Q4: KHÔNG quan trọng & KHÔNG khẩn cấp:</strong> Hãy loại bỏ hoặc hạn chế tối đa (Ví dụ: Xem phim thâu đêm, lướt Tiktok vô định).</li>
+                       </ol>`
+            },
+            blocking: {
+                title: "Phương pháp Time Blocking (Chặn thời gian)",
+                body: `<p><strong>Cách hoạt động:</strong> Thay vì viết một danh sách việc cần làm (To-do list) chung chung, bạn sẽ biến lịch trình của mình thành các "khối thời gian" cụ thể trên lịch (Ví dụ: sử dụng Google Calendar).</p>
+                       <ul>
+                            <li><strong>Ví dụ:</strong> Từ 8:00 - 10:00: Học bài trên lớp; Từ 14:00 - 15:30: Làm bài tập nhóm; Từ 16:00 - 17:00: Tập thể thao.</li>
+                            <li><strong>Lợi ích:</strong> Tạo ra ranh giới nghiêm túc cho từng công việc. Khi đang ở trong khối thời gian đó, bạn không được phép làm nhiệm vụ của khối thời gian khác, giúp loại bỏ thói quen làm đa nhiệm (multitasking) kém hiệu quả.</li>
+                       </ul>`
+            }
+        };
+
+        document.addEventListener('DOMContentLoaded', function() {
+            // 1. Hiệu ứng cuộn trang (Scroll Reveal)
+            const reveals = document.querySelectorAll('.reveal');
             const revealOnScroll = () => {
                 const windowHeight = window.innerHeight;
                 const elementVisible = 100;
-
                 reveals.forEach((reveal) => {
                     const elementTop = reveal.getBoundingClientRect().top;
                     if (elementTop < windowHeight - elementVisible) {
@@ -327,12 +589,42 @@
                     }
                 });
             };
-
             window.addEventListener('scroll', revealOnScroll);
-            revealOnScroll(); // Kích hoạt ngay lúc load trang
-            
-            // Xử lý logic thay tên file ảnh logo (nếu user nhập sai tên ảnh gốc ở HTML)
-            // Hiện tại thẻ img đã được đặt sẵn tên "image_325e8b.jpg" (ảnh cuối của bạn)
+            revealOnScroll();
+
+            // 2. Logic Xử lý Cửa sổ Bật lên (Modal)[cite: 2]
+            const modalOverlay = document.getElementById('modalOverlay');
+            const modalClose = document.getElementById('modalClose');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalBody = document.getElementById('modalBody');
+            const methodCards = document.querySelectorAll('.method-card');
+
+            // Mở modal khi bấm nút
+            methodCards.forEach(card => {
+                const button = card.querySelector('.btn-view-detail');
+                button.addEventListener('click', () => {
+                    const methodKey = card.getAttribute('data-method');
+                    const data = methodDetails[methodKey];
+                    
+                    if(data) {
+                        modalTitle.innerHTML = data.title;
+                        modalBody.innerHTML = data.body;
+                        modalOverlay.classList.add('open');
+                    }
+                });
+            });
+
+            // Đóng modal khi bấm dấu X
+            modalClose.addEventListener('click', () => {
+                modalOverlay.classList.remove('open');
+            });
+
+            // Đóng modal khi bấm ra vùng trống bên ngoài
+            modalOverlay.addEventListener('click', (e) => {
+                if(e.target === modalOverlay) {
+                    modalOverlay.classList.remove('open');
+                }
+            });
         });
     </script>
 </body>
